@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "MeetingNote": {
+      "title": "MeetingNote",
+      "description": "Auto-saved structured meeting note or AI-generated study guide owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note or study guide title." },
+        "sessionTitle": { "type": "string", "description": "Associated live session or topic name." },
+        "content": { "type": "string", "description": "Structured note body or markdown study guide." },
+        "takeaways": { "type": "string", "description": "Key takeaways and action items." },
+        "sourceType": { "type": "string", "enum": ["LIVE_SESSION", "AI_GUIDE", "STUDY_NOTE"] },
+        "roomCode": { "type": "string", "description": "Optional live room code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "sessionTitle", "content", "takeaways", "sourceType", "createdAt", "updatedAt"]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "Cloud Library item metadata for recordings, notes, documents, slides, photos, and audio.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Display title in Cloud Vault." },
+        "assetType": { "type": "string", "enum": ["RECORDING", "NOTE", "DOCUMENT", "SLIDE", "PHOTO", "AUDIO"] },
+        "mimeType": { "type": "string", "description": "MIME type of the asset." },
+        "localUri": { "type": "string", "description": "Device URI or internal reference." },
+        "summaryText": { "type": "string", "description": "Extracted text or AI-ready summary." },
+        "sessionTitle": { "type": "string", "description": "Related session or folder." },
+        "durationSeconds": { "type": "integer", "description": "Duration for recordings or audio." },
+        "fileSizeLabel": { "type": "string", "description": "Human-readable size or length label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "assetType", "mimeType", "localUri", "summaryText", "sessionTitle", "durationSeconds", "fileSizeLabel", "createdAt", "updatedAt"]
+    },
+    "SessionRecord": {
+      "title": "SessionRecord",
+      "description": "Completed live meeting or AI study session history entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Event or study session title." },
+        "eventType": { "type": "string", "enum": ["MEETING", "WEBINAR", "SEMINAR", "ORIENTATION", "AI_STUDY"] },
+        "roomCode": { "type": "string", "description": "Room code for live events." },
+        "durationSeconds": { "type": "integer", "description": "Session duration in seconds." },
+        "participantCount": { "type": "integer", "description": "Number of attendees." },
+        "recordingSaved": { "type": "boolean", "description": "Whether session recording was saved." },
+        "summarySnippet": { "type": "string", "description": "Brief summary of session outcomes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "eventType", "roomCode", "durationSeconds", "participantCount", "recordingSaved", "summarySnippet", "createdAt", "updatedAt"]
+    },
+    "LiveRoom": {
+      "title": "LiveRoom",
+      "description": "Shared high-capacity virtual meeting room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "Host Firebase Auth UID." },
+        "hostName": { "type": "string", "description": "Host display name." },
+        "title": { "type": "string", "description": "Meeting, webinar, or seminar title." },
+        "eventType": { "type": "string", "enum": ["MEETING", "WEBINAR", "SEMINAR", "ORIENTATION"] },
+        "roomCode": { "type": "string", "description": "Shareable room code." },
+        "capacity": { "type": "integer", "description": "Virtual room capacity." },
+        "recordingActive": { "type": "boolean", "description": "Whether recording indicator is active." },
+        "status": { "type": "string", "enum": ["LIVE", "ENDED"] },
+        "memberUids": { "type": "array", "description": "Participant UIDs in the room." },
+        "activeSlideTitle": { "type": "string", "description": "Currently shared slide or document." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["hostId", "hostName", "title", "eventType", "roomCode", "capacity", "recordingActive", "status", "memberUids", "activeSlideTitle", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "In-session chat message inside a live room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Parent room document ID." },
+        "senderId": { "type": "string", "description": "Sender Firebase Auth UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "text": { "type": "string", "description": "Chat message body." },
+        "memberUids": { "type": "array", "description": "Denormalized member UIDs allowed to read." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["roomId", "senderId", "senderName", "text", "memberUids", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Host-created or AI-generated assessment with optional webcam proctoring.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "hostName": { "type": "string", "description": "Creator display name." },
+        "title": { "type": "string", "description": "Quiz title." },
+        "topic": { "type": "string", "description": "Quiz subject or session." },
+        "quizCode": { "type": "string", "description": "Shareable quiz join code." },
+        "proctoringRequired": { "type": "boolean", "description": "Whether front-camera proctoring is required." },
+        "timeLimitMinutes": { "type": "integer", "description": "Duration limit in minutes." },
+        "status": { "type": "string", "enum": ["ACTIVE", "CLOSED"] },
+        "questions": { "type": "array", "description": "List of multiple-choice questions." },
+        "memberUids": { "type": "array", "description": "Host and participant UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["hostId", "hostName", "title", "topic", "quizCode", "proctoringRequired", "timeLimitMinutes", "status", "questions", "memberUids", "createdAt", "updatedAt"]
+    },
+    "QuizSubmission": {
+      "title": "QuizSubmission",
+      "description": "Learner quiz attempt with proctoring telemetry and host grading.",
+      "type": "object",
+      "properties": {
+        "quizId": { "type": "string", "description": "Parent quiz document ID." },
+        "quizTitle": { "type": "string", "description": "Quiz title snapshot." },
+        "hostId": { "type": "string", "description": "Quiz host UID for grading." },
+        "userId": { "type": "string", "description": "Learner Firebase Auth UID." },
+        "studentName": { "type": "string", "description": "Learner display name." },
+        "selectedAnswers": { "type": "array", "description": "Selected option indices." },
+        "autoScore": { "type": "integer", "description": "Auto-graded raw score." },
+        "finalScore": { "type": "integer", "description": "Final host-confirmed score." },
+        "maxScore": { "type": "integer", "description": "Maximum possible score." },
+        "gradeStatus": { "type": "string", "enum": ["SUBMITTED", "GRADED"] },
+        "hostFeedback": { "type": "string", "description": "Instructor feedback." },
+        "proctoringActive": { "type": "boolean", "description": "Whether webcam proctoring was active." },
+        "focusWarnings": { "type": "integer", "description": "Count of app-background/focus-loss events." },
+        "cameraSnapshotsCount": { "type": "integer", "description": "Count of proctoring checkpoints." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on submission." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on grading." }
+      },
+      "required": ["quizId", "quizTitle", "hostId", "userId", "studentName", "selectedAnswers", "autoScore", "finalScore", "maxScore", "gradeStatus", "hostFeedback", "proctoringActive", "focusWarnings", "cameraSnapshotsCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/MeetingNote" },
+      "description": "User's private auto-saved meeting notes and AI study guides."
+    },
+    "/users/{userId}/vaultItems/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "User's Cloud Library documents, slides, photos, audio, and recordings."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/SessionRecord" },
+      "description": "User's meeting and ThinkPal AI study history."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/LiveRoom" },
+      "description": "Live virtual meeting rooms hosted and joined by users."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomMessage" },
+      "description": "Real-time chat messages inside a live room."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Host-created and AI-generated quizzes."
+    },
+    "/quizzes/{quizId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/QuizSubmission" },
+      "description": "Learner quiz attempts and host-graded results."
+    }
+  }
+}

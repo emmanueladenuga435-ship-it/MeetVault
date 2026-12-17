@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer orbit ring inside 66dp safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26 A28,28 0 1,0 53.99,26 Z"
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="2.2" />
+
+    <!-- Connector spokes from center hub to 4 feature nodes -->
+    <path
+        android:pathData="M54,54 L36,36 M54,54 L72,36 M54,54 L36,72 M54,54 L72,72"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.6" />
+
+    <!-- Top-left node: Amber Notes -->
+    <path
+        android:fillColor="#FFF58220"
+        android:pathData="M36,28 A8,8 0 1,0 35.99,28 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M32,33.5h8v1.8h-8z M32,37h6v1.8h-6z" />
+
+    <!-- Top-right node: Emerald Quiz Check -->
+    <path
+        android:fillColor="#FF2EC486"
+        android:pathData="M72,28 A8,8 0 1,0 71.99,28 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M68.5,36 L71,38.5 L75.8,33.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+
+    <!-- Bottom-left node: Violet ThinkPal AI -->
+    <path
+        android:fillColor="#FF8B5CF6"
+        android:pathData="M36,64 A8,8 0 1,0 35.99,64 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,67 L37.3,70.7 L41,72 L37.3,73.3 L36,77 L34.7,73.3 L31,72 L34.7,70.7 Z" />
+
+    <!-- Bottom-right node: Crimson Live Recording -->
+    <path
+        android:fillColor="#FFEF4444"
+        android:pathData="M72,64 A8,8 0 1,0 71.99,64 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M72,68 A4,4 0 1,0 71.99,68 Z" />
+
+    <!-- Center hub: Crisp white circle + Meetvault camera icon -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,41 A13,13 0 1,0 53.99,41 Z" />
+    <path
+        android:fillColor="#FF1E40AF"
+        android:pathData="M47,49.5 C47,48.67 47.67,48 48.5,48 L55.5,48 C56.33,48 57,48.67 57,49.5 L57,58.5 C57,59.33 56.33,60 55.5,60 L48.5,60 C47.67,60 47,59.33 47,58.5 Z M58,51.8 L61.8,49.4 C62.3,49.1 63,49.45 63,50.05 L63,57.95 C63,58.55 62.3,58.9 61.8,58.6 L58,56.2 Z" />
+</vector>

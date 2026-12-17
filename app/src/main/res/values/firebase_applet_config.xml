@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-meetvaul-161b5e16-dc64-49b1-8e7d-e29130e6e5ef</string>
+    <string name="recaptcha_site_key" translatable="false">6LfBjkkuAAAAAJoZnO1C2ypK--iz8Jfi7tFdzkCx</string>
+</resources>

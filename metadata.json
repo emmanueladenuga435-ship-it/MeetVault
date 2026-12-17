@@ -1,0 +1,6 @@
+{
+  "name": "Meetvault",
+  "description": "Comfort-enabled live virtual meetings, webinars, cloud library, auto-save notes, proctored quizzes, and ThinkPal AI companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
